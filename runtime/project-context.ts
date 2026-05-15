@@ -28,7 +28,7 @@ Title: ${title}
 
 This is a PineapplePen fiction work stored in this isolated Obsidian vault.
 
-Markdown files are source of truth. JSON files under .pineapple are derived indexes, state, or runtime artifacts.
+Markdown files are source of truth. JSON files under .pineapplepen are derived indexes, state, or runtime artifacts.
 `;
 }
 

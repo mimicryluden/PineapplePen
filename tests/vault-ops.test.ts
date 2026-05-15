@@ -21,11 +21,11 @@ test("creates isolated work vault with platform context files", async () => {
     assert.match(await readFile(join(vault.root, "CLAUDE.md"), "utf8"), /Silver Gate/);
     assert.match(await readFile(join(vault.root, "CODEX.md"), "utf8"), /Silver Gate/);
     assert.match(
-      await readFile(join(vault.root, ".pineapple", "project.json"), "utf8"),
+      await readFile(join(vault.root, ".pineapplepen", "project.json"), "utf8"),
       /"work_id": "silver-gate"/,
     );
     assert.match(
-      await readFile(join(vault.root, ".pineapple", "context", "active-stage.md"), "utf8"),
+      await readFile(join(vault.root, ".pineapplepen", "context", "active-stage.md"), "utf8"),
       /keywords/,
     );
     assert.match(
@@ -56,7 +56,7 @@ test("escapes instruction-like work titles in generated Markdown context", async
       readFile(join(vault.root, "AGENTS.md"), "utf8"),
       readFile(join(vault.root, "CLAUDE.md"), "utf8"),
       readFile(join(vault.root, "CODEX.md"), "utf8"),
-      readFile(join(vault.root, ".pineapple", "context", "work-brief.md"), "utf8"),
+      readFile(join(vault.root, ".pineapplepen", "context", "work-brief.md"), "utf8"),
     ]);
 
     for (const content of generatedMarkdown) {
