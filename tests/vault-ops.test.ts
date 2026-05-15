@@ -28,6 +28,15 @@ test("creates isolated work vault with platform context files", async () => {
       await readFile(join(vault.root, ".pineapple", "context", "active-stage.md"), "utf8"),
       /keywords/,
     );
+    assert.match(
+      await readFile(join(vault.root, ".pineapplepen", "creation-state.json"), "utf8"),
+      /"schema_version": 1/,
+    );
+    assert.equal(await readFile(join(vault.root, ".pineapplepen", "skill-runs.jsonl"), "utf8"), "");
+    assert.equal(
+      await readFile(join(vault.root, ".pineapplepen", "sessions", ".gitkeep"), "utf8"),
+      "",
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -128,7 +137,7 @@ test("rejects duplicate work vault without truncating existing logs", async () =
       platforms: ["codex"],
     };
     const vault = await createWorkVault(input);
-    const logPath = join(vault.root, ".pineapple", "logs", "skill-runs.jsonl");
+    const logPath = join(vault.root, ".pineapplepen", "skill-runs.jsonl");
     const existingLog = "{\"event\":\"keep\"}\n";
     await appendFile(logPath, existingLog, "utf8");
 

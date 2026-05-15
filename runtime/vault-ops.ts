@@ -19,13 +19,14 @@ import {
   renderStyleSummary,
   renderWorkBrief,
 } from "./project-context.js";
+import { createInitialPipelineState } from "./question-pipeline.js";
 
 const VAULT_DIRECTORIES = [
   ".obsidian",
   ".pineapple/context",
   ".pineapple/state",
   ".pineapple/index",
-  ".pineapple/logs",
+  ".pineapplepen/sessions",
   "00_project",
   "10_ontology/characters",
   "10_ontology/world",
@@ -108,7 +109,13 @@ export async function createWorkVault(input: CreateWorkVaultInput): Promise<Crea
       `${JSON.stringify({ status: "not_run", checked_at: null }, null, 2)}\n`,
       "utf8",
     ),
-    writeFile(join(root, ".pineapple", "logs", "skill-runs.jsonl"), "", "utf8"),
+    writeFile(
+      join(root, ".pineapplepen", "creation-state.json"),
+      `${JSON.stringify(createInitialPipelineState(), null, 2)}\n`,
+      "utf8",
+    ),
+    writeFile(join(root, ".pineapplepen", "skill-runs.jsonl"), "", "utf8"),
+    writeFile(join(root, ".pineapplepen", "sessions", ".gitkeep"), "", "utf8"),
   ]);
 
   return { workId, root };
