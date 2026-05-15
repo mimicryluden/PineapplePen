@@ -1,0 +1,7 @@
+{
+  "name": "pineapplepen",
+  "version": "0.1.0",
+  "description": "Agent-first fiction writing skills for Claude",
+  "skills": "./skills/",
+  "capabilities": ["Read", "Write", "Interactive"]
+}
