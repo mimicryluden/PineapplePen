@@ -47,7 +47,7 @@ Excluded from MVP:
 - Create `runtime/ontology.ts`: create character and world Markdown documents from structured inputs.
 - Create `runtime/ontology-index.ts`: rebuild `graph.json`, `search.json`, and `backlinks.json` from Markdown.
 - Create `runtime/rule-checks.ts`: enforce concise affirmative canon prose checks.
-- Create `runtime/skill-state.ts`: read and write `.pineapple/state` and append skill logs.
+- Create `runtime/skill-state.ts`: read and write `.pineapplepen/state` and append skill logs.
 - Create `runtime/project-context.ts`: generate compact work context summaries.
 - Create `runtime/platform-adapters/codex.ts`: generate Codex-facing asset references and work `AGENTS.md` content.
 - Create `runtime/platform-adapters/claude.ts`: generate Claude-facing asset references and work `CLAUDE.md` content.
@@ -532,8 +532,8 @@ test("creates isolated work vault with platform context files", async () => {
     assert.match(await readFile(join(vault.root, "AGENTS.md"), "utf8"), /Silver Gate/);
     assert.match(await readFile(join(vault.root, "CLAUDE.md"), "utf8"), /Silver Gate/);
     assert.match(await readFile(join(vault.root, "CODEX.md"), "utf8"), /Silver Gate/);
-    assert.match(await readFile(join(vault.root, ".pineapple", "project.json"), "utf8"), /"work_id": "silver-gate"/);
-    assert.match(await readFile(join(vault.root, ".pineapple", "context", "active-stage.md"), "utf8"), /keywords/);
+    assert.match(await readFile(join(vault.root, ".pineapplepen", "project.json"), "utf8"), /"work_id": "silver-gate"/);
+    assert.match(await readFile(join(vault.root, ".pineapplepen", "context", "active-stage.md"), "utf8"), /keywords/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -613,8 +613,8 @@ Work id: \`${input.workId}\`
 
 - Use PineapplePen skills for work creation, ontology edits, style learning, and story verification.
 - Treat Markdown files in this vault as the source of truth.
-- Treat \`.pineapple/index/*.json\` as derived artifacts.
-- Read \`.pineapple/context/work-brief.md\`, \`.pineapple/context/canon-summary.md\`, \`.pineapple/context/style-summary.md\`, and \`.pineapple/context/active-stage.md\` before changing canon.
+- Treat \`.pineapplepen/index/*.json\` as derived artifacts.
+- Read \`.pineapplepen/context/work-brief.md\`, \`.pineapplepen/context/canon-summary.md\`, \`.pineapplepen/context/style-summary.md\`, and \`.pineapplepen/context/active-stage.md\` before changing canon.
 - Write character and world entries as concise affirmative canon statements.
 - Do not use a standalone PineapplePen CLI.
 `;
@@ -627,10 +627,10 @@ Codex should follow \`AGENTS.md\` first.
 
 Primary context files:
 
-- \`.pineapple/context/work-brief.md\`
-- \`.pineapple/context/canon-summary.md\`
-- \`.pineapple/context/style-summary.md\`
-- \`.pineapple/context/active-stage.md\`
+- \`.pineapplepen/context/work-brief.md\`
+- \`.pineapplepen/context/canon-summary.md\`
+- \`.pineapplepen/context/style-summary.md\`
+- \`.pineapplepen/context/active-stage.md\`
 `;
 }
 ```
@@ -651,8 +651,8 @@ Work id: \`${input.workId}\`
 
 - Use PineapplePen skills before editing work creation, ontology, style, or story files.
 - Treat Markdown files in this vault as the source of truth.
-- Treat \`.pineapple/index/*.json\` as derived artifacts.
-- Read \`.pineapple/context/work-brief.md\`, \`.pineapple/context/canon-summary.md\`, \`.pineapple/context/style-summary.md\`, and \`.pineapple/context/active-stage.md\` before changing canon.
+- Treat \`.pineapplepen/index/*.json\` as derived artifacts.
+- Read \`.pineapplepen/context/work-brief.md\`, \`.pineapplepen/context/canon-summary.md\`, \`.pineapplepen/context/style-summary.md\`, and \`.pineapplepen/context/active-stage.md\` before changing canon.
 - Write character and world entries as concise affirmative canon statements.
 - Do not use a standalone PineapplePen CLI.
 `;
@@ -724,10 +724,10 @@ export interface CreatedWorkVault {
 
 const DIRECTORIES = [
   ".obsidian",
-  ".pineapple/context",
-  ".pineapple/state",
-  ".pineapple/index",
-  ".pineapple/logs",
+  ".pineapplepen/context",
+  ".pineapplepen/state",
+  ".pineapplepen/index",
+  ".pineapplepen/logs",
   "00_project",
   "10_ontology/characters",
   "10_ontology/world",
@@ -752,12 +752,12 @@ export async function createWorkVault(input: CreateWorkVaultInput): Promise<Crea
   await writeFile(join(root, "AGENTS.md"), renderAgentsMd(input), "utf8");
   await writeFile(join(root, "CLAUDE.md"), renderClaudeMd(input), "utf8");
   await writeFile(join(root, "CODEX.md"), renderCodexMd(input), "utf8");
-  await writeFile(join(root, ".pineapple", "context", "work-brief.md"), renderWorkBrief(input.title, workId), "utf8");
-  await writeFile(join(root, ".pineapple", "context", "canon-summary.md"), renderCanonSummary(), "utf8");
-  await writeFile(join(root, ".pineapple", "context", "style-summary.md"), renderStyleSummary(), "utf8");
-  await writeFile(join(root, ".pineapple", "context", "active-stage.md"), renderActiveStage("keywords"), "utf8");
+  await writeFile(join(root, ".pineapplepen", "context", "work-brief.md"), renderWorkBrief(input.title, workId), "utf8");
+  await writeFile(join(root, ".pineapplepen", "context", "canon-summary.md"), renderCanonSummary(), "utf8");
+  await writeFile(join(root, ".pineapplepen", "context", "style-summary.md"), renderStyleSummary(), "utf8");
+  await writeFile(join(root, ".pineapplepen", "context", "active-stage.md"), renderActiveStage("keywords"), "utf8");
   await writeFile(
-    join(root, ".pineapple", "project.json"),
+    join(root, ".pineapplepen", "project.json"),
     `${JSON.stringify({
       schema_version: 1,
       work_id: workId,
@@ -769,9 +769,9 @@ export async function createWorkVault(input: CreateWorkVaultInput): Promise<Crea
     }, null, 2)}\n`,
     "utf8",
   );
-  await writeFile(join(root, ".pineapple", "state", "active-skill.json"), "{\n  \"active\": null\n}\n", "utf8");
-  await writeFile(join(root, ".pineapple", "state", "last-validation.json"), "{\n  \"ok\": true,\n  \"checks\": []\n}\n", "utf8");
-  await writeFile(join(root, ".pineapple", "logs", "skill-runs.jsonl"), "", "utf8");
+  await writeFile(join(root, ".pineapplepen", "state", "active-skill.json"), "{\n  \"active\": null\n}\n", "utf8");
+  await writeFile(join(root, ".pineapplepen", "state", "last-validation.json"), "{\n  \"ok\": true,\n  \"checks\": []\n}\n", "utf8");
+  await writeFile(join(root, ".pineapplepen", "logs", "skill-runs.jsonl"), "", "utf8");
 
   return { workId, root };
 }
@@ -807,7 +807,7 @@ Run:
 
 ```powershell
 git add runtime/path-safety.ts runtime/vault-ops.ts runtime/project-context.ts runtime/platform-adapters/codex.ts runtime/platform-adapters/claude.ts templates/vault tests/vault-ops.test.ts
-git commit -m "Create PineapplePen work vault template" -m "Constraint: Each work needs project-local Codex and Claude context files." -m "Confidence: high" -m "Scope-risk: moderate" -m "Directive: Keep generated context files short and point long context to .pineapple/context." -m "Tested: npm run verify" -m "Not-tested: Real Codex and Claude plugin loading is covered by asset tasks."
+git commit -m "Create PineapplePen work vault template" -m "Constraint: Each work needs project-local Codex and Claude context files." -m "Confidence: high" -m "Scope-risk: moderate" -m "Directive: Keep generated context files short and point long context to .pineapplepen/context." -m "Tested: npm run verify" -m "Not-tested: Real Codex and Claude plugin loading is covered by asset tasks."
 ```
 
 Expected: commit succeeds.
@@ -1044,7 +1044,7 @@ test("appends skill run log entries as jsonl", async () => {
       validation_status: "passed",
       follow_up: "continue to concept",
     });
-    const log = await readFile(join(vault.root, ".pineapple", "logs", "skill-runs.jsonl"), "utf8");
+    const log = await readFile(join(vault.root, ".pineapplepen", "logs", "skill-runs.jsonl"), "utf8");
     const entry = JSON.parse(log.trim());
     assert.equal(entry.skill, "add-work");
     assert.equal(entry.validation_status, "passed");
@@ -1085,7 +1085,7 @@ export interface SkillRunLogInput {
 }
 
 export async function readPipelineState(vaultRoot: string): Promise<CreationPipelineState> {
-  const path = join(vaultRoot, ".pineapple", "state", "creation-pipeline.json");
+  const path = join(vaultRoot, ".pineapplepen", "state", "creation-pipeline.json");
   try {
     return JSON.parse(await readFile(path, "utf8")) as CreationPipelineState;
   } catch (error) {
@@ -1100,7 +1100,7 @@ export async function readPipelineState(vaultRoot: string): Promise<CreationPipe
 
 export async function writePipelineState(vaultRoot: string, state: CreationPipelineState): Promise<void> {
   await writeFile(
-    join(vaultRoot, ".pineapple", "state", "creation-pipeline.json"),
+    join(vaultRoot, ".pineapplepen", "state", "creation-pipeline.json"),
     `${JSON.stringify(state, null, 2)}\n`,
     "utf8",
   );
@@ -1112,7 +1112,7 @@ export async function appendSkillRunLog(vaultRoot: string, input: SkillRunLogInp
     ...input,
   };
   await appendFile(
-    join(vaultRoot, ".pineapple", "logs", "skill-runs.jsonl"),
+    join(vaultRoot, ".pineapplepen", "logs", "skill-runs.jsonl"),
     `${JSON.stringify(entry)}\n`,
     "utf8",
   );
@@ -1131,7 +1131,7 @@ Add this write after `last-validation.json`:
 
 ```ts
   await writeFile(
-    join(root, ".pineapple", "state", "creation-pipeline.json"),
+    join(root, ".pineapplepen", "state", "creation-pipeline.json"),
     `${JSON.stringify(createInitialPipelineState(), null, 2)}\n`,
     "utf8",
   );
@@ -1389,7 +1389,7 @@ test("rebuilds graph, search, and backlink indexes from Markdown", async () => {
   try {
     await mkdir(join(root, "10_ontology", "characters"), { recursive: true });
     await mkdir(join(root, "10_ontology", "places"), { recursive: true });
-    await mkdir(join(root, ".pineapple", "index"), { recursive: true });
+    await mkdir(join(root, ".pineapplepen", "index"), { recursive: true });
     await writeFile(join(root, "10_ontology", "characters", "arin.md"), renderCharacterEntry({
       id: "char-arin",
       name: "Arin",
@@ -1503,7 +1503,7 @@ export async function rebuildIndexes(vaultRoot: string): Promise<RebuiltIndexes>
 
   const graph: GraphIndex = { schema_version: 1, nodes, edges };
   const search: SearchIndex = { schema_version: 1, entries };
-  const indexDir = join(vaultRoot, ".pineapple", "index");
+  const indexDir = join(vaultRoot, ".pineapplepen", "index");
   await mkdir(indexDir, { recursive: true });
   await writeFile(join(indexDir, "graph.json"), `${JSON.stringify(graph, null, 2)}\n`, "utf8");
   await writeFile(join(indexDir, "search.json"), `${JSON.stringify(search, null, 2)}\n`, "utf8");
@@ -1763,7 +1763,7 @@ Create `rules/ontology-ssot-policy.md`:
 PineapplePen stores confirmed canon in Markdown source of truth files and treats JSON indexes as rebuildable artifacts.
 
 - Confirmed canon lives in work vault Markdown files.
-- `.pineapple/index/*.json` files are derived from Markdown.
+- `.pineapplepen/index/*.json` files are derived from Markdown.
 - Agent output that conflicts with Markdown source of truth requires review before it becomes canon.
 ```
 
@@ -1857,7 +1857,7 @@ Common sections for every agent file:
 ```md
 ## Inputs
 
-- Active work context from `.pineapple/context/`.
+- Active work context from `.pineapplepen/context/`.
 - Relevant Markdown source of truth files.
 - The current skill request.
 
@@ -1912,11 +1912,11 @@ Common skill body for every skill except the Add Work workflow:
 
 ## Workflow
 
-1. Read the active work context from `.pineapple/context/`.
+1. Read the active work context from `.pineapplepen/context/`.
 2. Read only the Markdown files needed for the request.
 3. Produce or update the requested Markdown source of truth files.
-4. Rebuild `.pineapple/index/graph.json`, `.pineapple/index/search.json`, and `.pineapple/index/backlinks.json`.
-5. Append `.pineapple/logs/skill-runs.jsonl`.
+4. Rebuild `.pineapplepen/index/graph.json`, `.pineapplepen/index/search.json`, and `.pineapplepen/index/backlinks.json`.
+5. Append `.pineapplepen/logs/skill-runs.jsonl`.
 6. Report changed files and validation evidence.
 
 ## Validation
@@ -1945,8 +1945,8 @@ Add Work workflow:
 6. Confirm short synopsis.
 7. Confirm synopsis.
 8. Save each confirmed artifact under `00_project/`.
-9. Update `.pineapple/state/creation-pipeline.json`.
-10. Update `.pineapple/context/active-stage.md`.
+9. Update `.pineapplepen/state/creation-pipeline.json`.
+10. Update `.pineapplepen/context/active-stage.md`.
 
 ## Validation
 
@@ -1986,7 +1986,7 @@ Common evidence section for every hook file:
 ## Required Evidence
 
 - Active vault path.
-- Work id from `.pineapple/project.json`.
+- Work id from `.pineapplepen/project.json`.
 - Changed files or selected skill when applicable.
 ```
 
@@ -2082,7 +2082,7 @@ test("MVP creates vault, confirms first stage, writes ontology, indexes, and log
 
     assert.equal(indexes.graph.nodes.some((node) => node.id === "char-arin"), true);
     assert.match(await readFile(join(vault.root, "AGENTS.md"), "utf8"), /PineapplePen/);
-    assert.match(await readFile(join(vault.root, ".pineapple", "logs", "skill-runs.jsonl"), "utf8"), /add-work/);
+    assert.match(await readFile(join(vault.root, ".pineapplepen", "logs", "skill-runs.jsonl"), "utf8"), /add-work/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

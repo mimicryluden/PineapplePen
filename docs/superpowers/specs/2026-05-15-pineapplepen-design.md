@@ -74,8 +74,10 @@ projects/<work-id>/
   CLAUDE.md
   CODEX.md
   .obsidian/
-  .pineapple/
+  .pineapplepen/
     project.json
+    creation-state.json
+    skill-runs.jsonl
     context/
       work-brief.md
       canon-summary.md
@@ -89,8 +91,7 @@ projects/<work-id>/
       graph.json
       search.json
       backlinks.json
-    logs/
-      skill-runs.jsonl
+    sessions/
   00_project/
     01_keywords.md
     02_concept.md
@@ -116,17 +117,21 @@ projects/<work-id>/
     drafts/
 ```
 
-`AGENTS.md`, `CLAUDE.md`, and `CODEX.md` are generated per work. They inject the work-specific operating contract into Codex and Claude sessions. These files stay short and reference `.pineapple/context/*.md` for longer summaries.
+`AGENTS.md`, `CLAUDE.md`, and `CODEX.md` are generated per work. They inject the work-specific operating contract into Codex and Claude sessions. These files stay short and reference `.pineapplepen/context/*.md` for longer summaries.
 
-`.pineapple/project.json` records the work id, title, schema version, active stage, enabled platforms, local skill overrides, and index version.
+`.pineapplepen/project.json` records the work id, title, schema version, active stage, enabled platforms, local skill overrides, and index version.
 
-`.pineapple/context/` stores compact context summaries consumed by agents at session start and skill start.
+`.pineapplepen/creation-state.json` stores the creation pipeline state.
 
-`.pineapple/state/` stores skill progress and validation state.
+`.pineapplepen/skill-runs.jsonl` records every skill run with timestamp, platform, agent role, input summary, changed paths, validation status, and follow-up action.
 
-`.pineapple/index/` stores derived graph, search, and backlink indexes.
+`.pineapplepen/context/` stores compact context summaries consumed by agents at session start and skill start.
 
-`.pineapple/logs/skill-runs.jsonl` records every skill run with timestamp, platform, agent role, input summary, changed paths, validation status, and follow-up action.
+`.pineapplepen/state/` stores active skill and validation state.
+
+`.pineapplepen/index/` stores derived graph, search, and backlink indexes.
+
+`.pineapplepen/sessions/` stores session-level evidence and working notes.
 
 ## Source of Truth
 
@@ -248,7 +253,7 @@ Each skill declares required rules, input shape, loaded context files, write pat
 Initial hooks:
 
 - `session-start`
-  Detects the active work vault, reads `AGENTS.md` or `CLAUDE.md`, and injects concise context from `.pineapple/context/`.
+  Detects the active work vault, reads `AGENTS.md` or `CLAUDE.md`, and injects concise context from `.pineapplepen/context/`.
 
 - `prompt-submit`
   Detects PineapplePen intents and routes the user to the relevant skill surface.
@@ -278,7 +283,7 @@ Initial TypeScript modules:
   Builds graph, search, and backlink indexes from Markdown.
 
 - `runtime/skill-state.ts`
-  Reads and writes `.pineapple/state/*.json`.
+  Reads and writes `.pineapplepen/creation-state.json` and appends `.pineapplepen/skill-runs.jsonl`.
 
 - `runtime/project-context.ts`
   Builds compact context summaries for Codex and Claude.
@@ -432,10 +437,10 @@ Claude integration provides:
 
 ## Local Skill Overrides
 
-PineapplePen ships default skills, rules, and agents. A work vault may override selected behavior under `.pineapple/overrides/`.
+PineapplePen ships default skills, rules, and agents. A work vault may override selected behavior under `.pineapplepen/overrides/`.
 
 ```text
-.pineapple/overrides/
+.pineapplepen/overrides/
   rules/
   agents/
   skills/
@@ -454,7 +459,7 @@ MVP validation checks:
 - Character and world entries follow required frontmatter schema.
 - Canon body text avoids negative and comparative constructions according to the rule checker.
 - Graph, search, and backlink indexes rebuild from Markdown.
-- Skill runs append to `.pineapple/logs/skill-runs.jsonl`.
+- Skill runs append to `.pineapplepen/skill-runs.jsonl`.
 
 ## Test Strategy
 
