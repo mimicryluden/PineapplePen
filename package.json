@@ -1,0 +1,20 @@
+{
+  "name": "pineapplepen",
+  "version": "0.1.0",
+  "description": "Agent-first fiction writing skills for Codex and Claude",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verify": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
