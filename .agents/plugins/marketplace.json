@@ -1,0 +1,20 @@
+{
+  "name": "pineapplepen-local",
+  "interface": {
+    "displayName": "PineapplePen Local"
+  },
+  "plugins": [
+    {
+      "name": "pineapplepen",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pineapplepen"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Writing"
+    }
+  ]
+}

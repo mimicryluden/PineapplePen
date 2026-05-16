@@ -1,0 +1,17 @@
+{
+  "name": "pineapplepen",
+  "version": "0.1.0",
+  "description": "Agent-first fiction writing skills for Codex",
+  "author": {
+    "name": "PineapplePen"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PineapplePen",
+    "shortDescription": "Fiction project vaults, canon ontology, and writing workflows",
+    "developerName": "PineapplePen",
+    "category": "Writing",
+    "capabilities": ["Read", "Write", "Interactive"],
+    "defaultPrompt": ["Create a new work", "Add a character", "Refine worldbuilding"]
+  }
+}

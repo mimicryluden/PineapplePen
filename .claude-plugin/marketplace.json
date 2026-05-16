@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pineapplepen-local",
+  "description": "Local PineapplePen plugin marketplace for MVP installation testing",
+  "owner": {
+    "name": "PineapplePen"
+  },
+  "plugins": [
+    {
+      "name": "pineapplepen",
+      "description": "Agent-first fiction writing skills for Codex and Claude",
+      "version": "0.1.0",
+      "author": {
+        "name": "PineapplePen"
+      },
+      "source": "./",
+      "category": "writing",
+      "tags": [
+        "fiction",
+        "writing",
+        "obsidian",
+        "skills"
+      ]
+    }
+  ],
+  "version": "0.1.0"
+}

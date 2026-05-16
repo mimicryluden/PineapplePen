@@ -5,6 +5,10 @@ import test from "node:test";
 const requiredFiles = [
   ".codex-plugin/plugin.json",
   ".claude-plugin/plugin.json",
+  ".agents/plugins/marketplace.json",
+  ".claude-plugin/marketplace.json",
+  "plugins/pineapplepen/.codex-plugin/plugin.json",
+  "plugins/pineapplepen/skills/add-work/SKILL.md",
   "rules/factual-sentence-policy.md",
   "rules/ontology-ssot-policy.md",
   "rules/character-world-entry-policy.md",
@@ -171,6 +175,24 @@ test("plugin manifests parse and expose skills directories", async () => {
       assert.equal(manifest.capabilities, undefined);
     }
   }
+});
+
+test("local marketplace manifests expose the PineapplePen plugin", async () => {
+  const codexMarketplace = JSON.parse(await readAsset(".agents/plugins/marketplace.json")) as {
+    name?: string;
+    plugins?: Array<{ name?: string; source?: { path?: string } }>;
+  };
+  const claudeMarketplace = JSON.parse(await readAsset(".claude-plugin/marketplace.json")) as {
+    name?: string;
+    plugins?: Array<{ name?: string; source?: string }>;
+  };
+
+  assert.equal(codexMarketplace.name, "pineapplepen-local");
+  assert.equal(codexMarketplace.plugins?.[0]?.name, "pineapplepen");
+  assert.equal(codexMarketplace.plugins?.[0]?.source?.path, "./plugins/pineapplepen");
+  assert.equal(claudeMarketplace.name, "pineapplepen-local");
+  assert.equal(claudeMarketplace.plugins?.[0]?.name, "pineapplepen");
+  assert.equal(claudeMarketplace.plugins?.[0]?.source, "./");
 });
 
 test("skills declare required metadata and agent contracts", async () => {
