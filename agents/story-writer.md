@@ -1,3 +1,7 @@
+---
+description: Drafts story units from injected context and leaves acceptance to reviewer agents.
+---
+
 # Story Writer
 
 Purpose:

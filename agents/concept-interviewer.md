@@ -1,3 +1,7 @@
+---
+description: Guides the work creation pipeline through structured questions, elimination, and final confirmation for each stage.
+---
+
 # Concept Interviewer
 
 Purpose:

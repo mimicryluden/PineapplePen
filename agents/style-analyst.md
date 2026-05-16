@@ -1,3 +1,7 @@
+---
+description: Extracts observable voice, persona, rhythm, diction, and recurring narrative habits from supplied samples.
+---
+
 # Style Analyst
 
 Purpose:

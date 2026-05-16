@@ -85,6 +85,41 @@ const skillContracts = [
   },
 ] as const;
 
+const agentContracts = [
+  {
+    file: "agents/concept-interviewer.md",
+    description: "Guides the work creation pipeline through structured questions, elimination, and final confirmation for each stage.",
+  },
+  {
+    file: "agents/ontology-curator.md",
+    description: "Converts confirmed material into compact canon entries, relations, and indexable Markdown source of truth files.",
+  },
+  {
+    file: "agents/character-editor.md",
+    description: "Adds and revises character facts, relationships, traits, roles, and status without decorative prose.",
+  },
+  {
+    file: "agents/world-editor.md",
+    description: "Adds and revises places, rules, institutions, events, artifacts, and world mechanics as factual entries.",
+  },
+  {
+    file: "agents/style-analyst.md",
+    description: "Extracts observable voice, persona, rhythm, diction, and recurring narrative habits from supplied samples.",
+  },
+  {
+    file: "agents/story-writer.md",
+    description: "Drafts story units from injected context and leaves acceptance to reviewer agents.",
+  },
+  {
+    file: "agents/continuity-reviewer.md",
+    description: "Checks a story unit against prior units, planned next units, active characters, and timeline facts.",
+  },
+  {
+    file: "agents/canon-reviewer.md",
+    description: "Checks generated or edited text against ontology entries and reports unsupported claims.",
+  },
+] as const;
+
 async function readAsset(file: string): Promise<string> {
   return readFile(file, "utf8");
 }
@@ -125,9 +160,16 @@ test("plugin assets exist and are substantive", async () => {
 
 test("plugin manifests parse and expose skills directories", async () => {
   for (const file of [".codex-plugin/plugin.json", ".claude-plugin/plugin.json"]) {
-    const manifest = JSON.parse(await readAsset(file)) as { name?: string; skills?: string };
+    const manifest = JSON.parse(await readAsset(file)) as {
+      name?: string;
+      skills?: string;
+      capabilities?: unknown;
+    };
     assert.equal(manifest.name, "pineapplepen");
     assert.equal(manifest.skills, "./skills/");
+    if (file === ".claude-plugin/plugin.json") {
+      assert.equal(manifest.capabilities, undefined);
+    }
   }
 });
 
@@ -143,6 +185,18 @@ test("skills declare required metadata and agent contracts", async () => {
       `${contract.file} should declare its skill description`,
     );
     assert.deepEqual(requiredAgents(content), contract.agents, `${contract.file} should declare required agents`);
+  }
+});
+
+test("agents declare Claude-compatible metadata", async () => {
+  for (const contract of agentContracts) {
+    const content = await readAsset(contract.file);
+    const frontmatter = parseYamlFrontmatter(content);
+    assert.equal(
+      frontmatter.description,
+      contract.description,
+      `${contract.file} should declare its agent description`,
+    );
   }
 });
 

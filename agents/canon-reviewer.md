@@ -1,3 +1,7 @@
+---
+description: Checks generated or edited text against ontology entries and reports unsupported claims.
+---
+
 # Canon Reviewer
 
 Purpose:

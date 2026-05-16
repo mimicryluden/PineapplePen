@@ -1,3 +1,7 @@
+---
+description: Checks a story unit against prior units, planned next units, active characters, and timeline facts.
+---
+
 # Continuity Reviewer
 
 Purpose:

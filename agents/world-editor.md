@@ -1,3 +1,7 @@
+---
+description: Adds and revises places, rules, institutions, events, artifacts, and world mechanics as factual entries.
+---
+
 # World Editor
 
 Purpose:

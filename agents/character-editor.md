@@ -1,3 +1,7 @@
+---
+description: Adds and revises character facts, relationships, traits, roles, and status without decorative prose.
+---
+
 # Character Editor
 
 Purpose:

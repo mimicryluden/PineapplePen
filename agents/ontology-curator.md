@@ -1,3 +1,7 @@
+---
+description: Converts confirmed material into compact canon entries, relations, and indexable Markdown source of truth files.
+---
+
 # Ontology Curator
 
 Purpose:
