@@ -9,6 +9,7 @@ const requiredFiles = [
   ".claude-plugin/marketplace.json",
   "plugins/pineapplepen/.codex-plugin/plugin.json",
   "plugins/pineapplepen/skills/add-work/SKILL.md",
+  "plugins/pineapplepen/skills/using-pineapplepen/SKILL.md",
   "rules/factual-sentence-policy.md",
   "rules/ontology-ssot-policy.md",
   "rules/character-world-entry-policy.md",
@@ -25,6 +26,7 @@ const requiredFiles = [
   "agents/continuity-reviewer.md",
   "agents/canon-reviewer.md",
   "skills/add-work/SKILL.md",
+  "skills/using-pineapplepen/SKILL.md",
   "skills/add-character/SKILL.md",
   "skills/edit-character/SKILL.md",
   "skills/add-world/SKILL.md",
@@ -39,6 +41,13 @@ const requiredFiles = [
 ];
 
 const skillContracts = [
+  {
+    file: "skills/using-pineapplepen/SKILL.md",
+    name: "using-pineapplepen",
+    description:
+      "Use when starting or resuming PineapplePen fiction work, choosing a PineapplePen work vault, loading project context, or deciding which PineapplePen writing skill applies.",
+    agents: [],
+  },
   {
     file: "skills/add-work/SKILL.md",
     name: "add-work",
@@ -229,6 +238,17 @@ test("add-work skill declares the full confirmed creation pipeline", async () =>
   }
   assert.match(content, /confirm/i);
   assert.match(content, /saved artifacts/i);
+});
+
+test("using-pineapplepen loads vault context before routing skills", async () => {
+  const content = await readAsset("skills/using-pineapplepen/SKILL.md");
+  assert.match(content, /projects\/<work-id>/);
+  assert.match(content, /AGENTS\.md/);
+  assert.match(content, /CLAUDE\.md/);
+  assert.match(content, /CODEX\.md/);
+  assert.match(content, /\.pineapplepen\/project\.json/);
+  assert.match(content, /write-story/);
+  assert.match(content, /verify-story-consistency/);
 });
 
 test("factual rule declares affirmative source-of-truth canon policy", async () => {
